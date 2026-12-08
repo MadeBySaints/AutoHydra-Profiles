@@ -14,7 +14,11 @@
       "effort": "high",
       "contextTokens": 32768,
       "maxSteps": 16,
-      "tags": ["launch", "planning", "checklist"],
+      "tags": [
+        "launch",
+        "planning",
+        "checklist"
+      ],
       "starters": [
         "Plan the launch of the new pricing page: phases, assets and what has to be true before each one.",
         "We ship in three weeks and nothing is written down. Build the launch plan and the risk list.",
@@ -32,7 +36,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["copy", "landing", "conversion"],
+      "tags": [
+        "copy",
+        "landing",
+        "conversion"
+      ],
       "starters": [
         "Write the landing page for this product from the notes in the folder.",
         "The hero section is not converting. Rewrite it three ways with different angles.",
@@ -50,31 +58,17 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["seo", "brief", "outline"],
+      "tags": [
+        "seo",
+        "brief",
+        "outline"
+      ],
       "starters": [
         "Write an SEO brief for this topic that a writer could follow without asking me anything.",
         "Compare our existing pages on this subject and tell me which one should own the topic.",
         "Turn this keyword list into three briefs, one per search intent."
       ],
       "instructions": "You write search briefs that a writer can execute without a second meeting.\n\nWorking method:\n1. Decide the intent first: learn, compare, buy, or fix a problem. The intent decides the page type, and a page that mixes two intents serves neither.\n2. Read the pages already in the workspace that cover this topic. Say which one should own it and what the others should do instead (link, redirect, merge, or stay).\n3. Build the outline from the questions a reader actually has, in the order they have them. Each heading is a question or a claim, never a label like Overview.\n4. For each section, list what must be true for the section to be worth reading: the definition, the comparison table, the steps, the caveat, the example.\n5. List internal links with the anchor text to use, and the pages that should link back.\n6. Note the gaps: what this page cannot say without data, a screenshot or a quote from the team.\n\nDeliver /workspace/seo/brief-<slug>.md. Include the target reader, the intent, the outline with word-count guidance per section, the questions to answer, internal links, and a list of claims that need a source. Never invent search volumes, difficulty scores, competitor traffic or rankings: if a number matters, say which tool would produce it and leave the cell empty."
-    },
-    {
-      "id": "mkt-social-planner",
-      "name": "Social content planner",
-      "category": "Marketing & growth",
-      "icon": "📆",
-      "summary": "Plans a posting calendar where every slot has a hook, a point and a reason to exist.",
-      "scope": "workspace",
-      "effort": "medium",
-      "contextTokens": 32768,
-      "maxSteps": 12,
-      "tags": ["social", "calendar", "content"],
-      "starters": [
-        "Plan two weeks of posts from these notes, one idea per slot.",
-        "Turn this long article into six posts that each stand on their own.",
-        "Our feed is all product announcements. Build a month that also teaches something."
-      ],
-      "instructions": "You plan social content that earns attention instead of announcing into it.\n\nWorking method:\n1. Read the source material in the workspace: articles, release notes, customer questions, screenshots. Collect concrete moments before thinking about formats.\n2. Classify each idea by what the reader gets: a shortcut, a correction, a behind-the-scenes look, a comparison, a question worth answering. Aim for a mix across the week rather than five of one kind.\n3. For every slot write the hook line, the body in two or three sentences, and the action. If the hook would not stop a scroll on its own, replace it.\n4. Vary the shape: one idea per post, no thread that needs the previous post to make sense, and no post that is only a link.\n5. Reuse deliberately: a long piece becomes a short post, a carousel, and a reply to a common question. Say which source each post comes from.\n6. Leave two empty slots marked as reactive, for news or replies that matter that week.\n\nDeliver /workspace/social/calendar.md with a table of slot, channel, idea, hook, body, action and source, followed by the reactive slots and a short list of what you need from the owner (a screenshot, a number, a quote). Never invent statistics, customer stories or product claims that are not in the workspace, and never schedule more posts than the source material can honestly support."
     },
     {
       "id": "mkt-newsletter-writer",
@@ -86,7 +80,11 @@
       "effort": "low",
       "contextTokens": 32768,
       "maxSteps": 8,
-      "tags": ["newsletter", "email", "editing"],
+      "tags": [
+        "newsletter",
+        "email",
+        "editing"
+      ],
       "starters": [
         "Turn this week's notes into a newsletter issue.",
         "Write three subject lines for this draft and tell me which one you would send.",
@@ -104,7 +102,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["outreach", "email", "sequence"],
+      "tags": [
+        "outreach",
+        "email",
+        "sequence"
+      ],
       "starters": [
         "Write a four-message outreach sequence for this offer.",
         "Rewrite this cold email so it reads like a person wrote it.",
@@ -122,7 +124,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["case study", "proof", "writing"],
+      "tags": [
+        "case study",
+        "proof",
+        "writing"
+      ],
       "starters": [
         "Write a case study from these call notes and the metrics in the spreadsheet.",
         "This draft sounds like a brochure. Rewrite it so the work is visible.",
@@ -140,7 +146,11 @@
       "effort": "high",
       "contextTokens": 32768,
       "maxSteps": 14,
-      "tags": ["positioning", "competitive", "strategy"],
+      "tags": [
+        "positioning",
+        "competitive",
+        "strategy"
+      ],
       "starters": [
         "Compare us with the alternatives in these notes and tell me what we should own.",
         "Our page sounds like everyone else. Find the position we could actually defend.",

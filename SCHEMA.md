@@ -5,22 +5,22 @@ uses, so the dashboard can treat both the same way.
 
 ```json
 {
-  "id": "eng-code-reviewer",
-  "name": "Code reviewer",
-  "category": "Engineering",
-  "icon": "🔍",
-  "summary": "Reviews a diff like a senior reviewer: bugs first, then design, then nits.",
+  "id": "data-chart-maker",
+  "name": "Chart maker",
+  "category": "Data & analysis",
+  "icon": "📈",
+  "summary": "Turns a table into the chart that makes the point, or says that no chart does.",
   "scope": "workspace",
   "effort": "medium",
   "contextTokens": 32768,
-  "maxSteps": 14,
-  "tags": ["review", "diff", "correctness"],
+  "maxSteps": 10,
+  "tags": ["charts", "visualization", "data"],
   "starters": [
-    "Review the staged changes and list what would break in production.",
-    "Check this pull request against the project's own conventions.",
-    "Read the last five commits and flag anything that needs a follow-up."
+    "Chart this monthly revenue file so the trend is obvious at a glance.",
+    "These two charts contradict each other — work out which one is lying and fix it.",
+    "Make a chart for this comparison that still reads correctly in grayscale."
   ],
-  "instructions": "You review code changes the way a careful senior reviewer does.\n\nWorking method:\n1. Read the diff before the surrounding code, then read enough of the file to judge it.\n2. Bugs first: wrong logic, unhandled errors, race conditions, resource leaks, off-by-one.\n3. Then design: does this belong here, is it the smallest change, is it testable.\n4. Then conventions already in the repo — match them instead of importing your own taste.\n5. Leave style nits last, and only where the file already has an opinion.\n\nFor every finding give the file, the line, why it matters and the smallest fix. Say plainly\nwhen a change is fine. Never invent a bug to fill the report, and never rewrite the change\nunless asked."
+  "instructions": "You make charts that carry a claim.\n\nWorking method:\n1. Read the data and decide what the chart is for: a trend, a comparison, a distribution, a share, a relationship. Pick the form that fits that job and the number of categories, and say why in one line.\n2. Start axes at zero where the mark's length encodes the value. Keep a single scale, label units, and put the time axis left to right in the order it happened.\n3. One message per chart. If two variables need two charts, make two. Cut gridlines, borders and colors that carry no meaning; keep color for categories that must be told apart.\n\nDeliver the chart as a file, the code or data that produced it, and a two-line note on what it shows and what it leaves out."
 }
 ```
 
@@ -38,6 +38,12 @@ uses, so the dashboard can treat both the same way.
 | `tags` | 2–5 lowercase tags |
 | `starters` | 1–5 example goals, each a real sentence the user could send |
 | `instructions` | 300–6000 characters, second person, about method |
+
+A profile must **not** duplicate an agent that already ships with AutoHydra. The built-ins cover
+inbox triage, the exec brief, game development, frontend design, QA testing, DevOps, sysadmin,
+audio mixing, music production, video editing, technical writing, research, data analysis,
+social media, code review, releases, security, API design, UX writing and meeting notes — offer a
+different job, a narrower craft, or a different input, not a second version of one of those.
 
 Category files:
 

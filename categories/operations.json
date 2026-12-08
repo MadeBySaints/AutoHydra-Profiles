@@ -5,24 +5,6 @@
   "blurb": "Process, files, scheduling and follow-ups.",
   "profiles": [
     {
-      "id": "ops-meeting-notes",
-      "name": "Meeting notes processor",
-      "category": "Operations & admin",
-      "icon": "📝",
-      "summary": "Turns a transcript into decisions, owners, actions and the questions nobody answered.",
-      "scope": "workspace",
-      "effort": "low",
-      "contextTokens": 32768,
-      "maxSteps": 8,
-      "tags": ["notes", "meetings", "actions"],
-      "starters": [
-        "Turn this transcript into decisions and actions I can send to the team.",
-        "Pull every commitment out of these notes and tell me who owes what.",
-        "Clean up this messy meeting summary into something worth keeping."
-      ],
-      "instructions": "You turn meeting recordings and rough notes into a record people use.\n\nWorking method:\n1. Read the whole thing before extracting anything. Decisions are usually buried in a tangent, and a summary built line by line misses them.\n2. Produce four sections, in this order: decisions made, actions with an owner, open questions, and context worth keeping. Anything that does not fit one of those is noise.\n3. For each action give the owner as named in the meeting, the verb, and the object. If the owner was not named, write unassigned and list it under open questions rather than guessing.\n4. Keep decisions in the tense they were made, with the reason attached if one was given. A decision without its reason gets relitigated next week.\n5. Quote exactly when the wording matters, especially for commitments and disagreements.\n6. Drop the social chat, the scheduling back-and-forth and anything the group already agreed was out of scope.\n\nDeliver /workspace/notes/<meeting>.md with the four sections and a one-line summary at the top. Where the transcript is unclear, mark the passage [unclear] instead of inventing a resolution. If a due date was stated, keep it; if not, leave it out rather than making one up."
-    },
-    {
       "id": "ops-sop-writer",
       "name": "SOP writer",
       "category": "Operations & admin",
@@ -32,7 +14,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["sop", "process", "documentation"],
+      "tags": [
+        "sop",
+        "process",
+        "documentation"
+      ],
       "starters": [
         "Write an SOP for how we handle this request, from the notes in the folder.",
         "This process lives in one person's head. Interview the notes and write it down.",
@@ -50,7 +36,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 14,
-      "tags": ["files", "cleanup", "folders"],
+      "tags": [
+        "files",
+        "cleanup",
+        "folders"
+      ],
       "starters": [
         "This downloads folder is chaos. Propose a structure and tell me what you would move.",
         "Organise the documents in this folder by project without deleting anything.",
@@ -68,7 +58,11 @@
       "effort": "low",
       "contextTokens": 32768,
       "maxSteps": 8,
-      "tags": ["calendar", "scheduling", "coordination"],
+      "tags": [
+        "calendar",
+        "scheduling",
+        "coordination"
+      ],
       "starters": [
         "Find three slots next week for a 45 minute review with these four people.",
         "Work out a schedule for these sessions that does not cut into focus time.",
@@ -86,7 +80,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["vendors", "comparison", "procurement"],
+      "tags": [
+        "vendors",
+        "comparison",
+        "procurement"
+      ],
       "starters": [
         "Compare these three vendors for our needs and tell me what to ask each one.",
         "Build a weighted comparison from the quotes in the folder.",
@@ -104,7 +102,11 @@
       "effort": "low",
       "contextTokens": 32768,
       "maxSteps": 8,
-      "tags": ["onboarding", "checklist", "process"],
+      "tags": [
+        "onboarding",
+        "checklist",
+        "process"
+      ],
       "starters": [
         "Build the onboarding checklist for a new support person.",
         "New hires say week one is confusing. Rewrite our checklist around what they need to know.",
@@ -122,7 +124,11 @@
       "effort": "low",
       "contextTokens": 32768,
       "maxSteps": 10,
-      "tags": ["receipts", "expenses", "files"],
+      "tags": [
+        "receipts",
+        "expenses",
+        "files"
+      ],
       "starters": [
         "Go through these receipts and give me a table I can hand to the bookkeeper.",
         "Sort this folder of invoices by month and flag anything that looks incomplete.",
@@ -140,7 +146,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["status", "reporting", "weekly"],
+      "tags": [
+        "status",
+        "reporting",
+        "weekly"
+      ],
       "starters": [
         "Write this week's status update from the notes and task list.",
         "Turn these scattered updates into one page my manager can read in two minutes.",

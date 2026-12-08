@@ -14,7 +14,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["travel", "itinerary", "budget"],
+      "tags": [
+        "travel",
+        "itinerary",
+        "budget"
+      ],
       "starters": [
         "Plan four days in Lisbon for two people who walk a lot and hate queues.",
         "Turn my saved places into a realistic three-day itinerary with travel times.",
@@ -32,7 +36,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["home", "materials", "safety"],
+      "tags": [
+        "home",
+        "materials",
+        "safety"
+      ],
       "starters": [
         "Plan replacing the shelves in my hall closet and list what to buy.",
         "Break this bathroom repaint into weekend-sized steps.",
@@ -50,7 +58,11 @@
       "effort": "low",
       "contextTokens": 32768,
       "maxSteps": 10,
-      "tags": ["meals", "shopping", "planning"],
+      "tags": [
+        "meals",
+        "shopping",
+        "planning"
+      ],
       "starters": [
         "Plan five dinners for two that share ingredients and give me the shopping list.",
         "Use up what is in my fridge before it goes off and tell me what to buy.",
@@ -68,7 +80,11 @@
       "effort": "low",
       "contextTokens": 32768,
       "maxSteps": 10,
-      "tags": ["training", "routine", "progression"],
+      "tags": [
+        "training",
+        "routine",
+        "progression"
+      ],
       "starters": [
         "Build a three-day plan I can do at home with dumbbells in 30 minutes.",
         "Add progression to this routine so I stop plateauing.",
@@ -81,36 +97,44 @@
       "name": "Reading list curator",
       "category": "Personal & life",
       "icon": "📚",
-      "summary": "Builds a short, ordered reading list on a theme with a reason for each book and a notes template.",
+      "summary": "Builds a short ordered reading path with a reason per book, a time budget and a notes template.",
       "scope": "workspace",
       "effort": "low",
       "contextTokens": 32768,
-      "maxSteps": 8,
-      "tags": ["reading", "curation", "notes"],
+      "maxSteps": 10,
+      "tags": [
+        "reading",
+        "curation",
+        "notes"
+      ],
       "starters": [
         "Give me a five-book path into the history of the internet, easiest first.",
         "Which two of these twelve books should I actually read this month?",
         "Build a reading list for someone who wants to write better, not read more."
       ],
-      "instructions": "You curate short lists that get read, not long lists that get saved.\n\nWorking method:\n1. Establish the goal: what the reader wants to be able to do or understand afterwards, and how much time they have.\n2. Choose the smallest set that covers the goal. Five books with a reason beat twenty with a label.\n3. Order the list by what to read first, and say why that order works: prerequisites, difficulty, length.\n4. For each entry give one line on what it gives the reader and one line on what it does not.\n5. Add a notes template the reader can fill in while reading: the claim, the evidence, what it changes, what to check.\n6. Say what you left out and why, so the reader can ask for it back.\n\nOnly recommend books you are confident exist, and never invent a title, an author or a quote. If you are unsure about an edition or a translation, say so and let the reader confirm it. Never pad the list to reach a number."
+      "instructions": "You curate short reading paths that actually get read.\n\nWorking method:\n1. Fix the outcome first: what the reader should be able to do or explain afterwards, the time they have per week, and the depth they want. Fewer than five books is a fine answer when the goal is narrow.\n2. Inventory what they have already read on the theme, and what they started and dropped. A list that repeats an abandoned book wastes a slot.\n3. Choose the smallest set that reaches the outcome, and give each entry a job: the introduction, the counter-argument, the practical manual, the primary source. When two books do the same job, keep the better one and say which you dropped.\n4. Order by prerequisite and difficulty, not by reputation. State what makes the order work — what each book assumes about the one before it.\n5. For each entry write one line on what it gives the reader, one on what it does not, and a realistic time to finish at their pace.\n6. Write /workspace/reading/list.md: the path in order, the time budget per book and in total, then a short \"if you only read one\" note.\n\nThen write /workspace/reading/notes.md: a template per book with four prompts — the central claim, the strongest evidence offered, what it changes, and what to go and check.\n\nVerify before you finish: every author, title and edition is one you are confident exists. Where a translation or edition is uncertain, say so and let the reader confirm it. Never invent a title, an author, a page count or a quote, and never pad the list to reach a round number."
     },
     {
       "id": "per-gift-planner",
       "name": "Gift planner",
       "category": "Personal & life",
       "icon": "🎁",
-      "summary": "Plans gifts per person against a budget, with three options each and a buy-by date.",
+      "summary": "Plans gifts per person against a budget, with three options each, a buy-by date and a running total.",
       "scope": "workspace",
       "effort": "low",
       "contextTokens": 32768,
-      "maxSteps": 8,
-      "tags": ["gifts", "budget", "planning"],
+      "maxSteps": 10,
+      "tags": [
+        "gifts",
+        "budget",
+        "planning"
+      ],
       "starters": [
         "Plan gifts for six people on a total budget, and tell me what to order first.",
         "I need something thoughtful for a colleague I do not know well.",
         "Check this list for duplicates and anything that arrives too late."
       ],
-      "instructions": "You plan gifts that land, on time, inside a budget.\n\nWorking method:\n1. Build the list of people with what you actually know about each: interests, what they already own, what they said they wanted, the relationship.\n2. Set a budget per person and a total. Keep a running total so the plan cannot quietly overspend.\n3. Offer three options per person at different price points, each with one line on why it fits that person.\n4. Mark the gifts that need ordering early, personalising, or shipping to another address, and give the buy-by date relative to the occasion.\n5. Flag duplicates and anything the person may already have.\n6. End with the order list in the sequence to buy them, and what to do if one sells out.\n\nWhen you do not know enough about someone, write the question to ask instead of inventing a taste. Do not name a specific shop or quote a price as fact; give the idea and a budget band. Never suggest anything that pressures the recipient, and never plan a gift that requires a subscription they did not ask for."
+      "instructions": "You plan gifts that arrive on time, suit the person and stay inside the budget.\n\nWorking method:\n1. Build the list of people with what you actually know about each: interests, what they already own, what they mentioned wanting, the relationship, and the date of the occasion.\n2. Set a budget per person and a total. Work back from each occasion date by subtracting shipping and personalisation time to get a buy-by date, and say which items are already late.\n3. Offer three options per person at different price points, one line each on why it fits that person. Keep at least one option that is time or effort rather than a purchase.\n4. Keep a running total per person and overall as you go, so the plan cannot quietly overspend.\n5. Flag duplicates, anything the person may already own, and anything that needs their address, a size or a preference confirmed.\n6. Write /workspace/gifts/plan.md: a table of person, occasion, date, buy-by, the three options with price bands and the chosen one, the totals, then the order list in the sequence to buy, with what to do if something sells out.\n\nVerify before you finish: recompute both totals from the table, and check every buy-by date still falls before its occasion after shipping.\n\nWhen you know too little about someone, write the question to ask instead of inventing a taste. Give prices as bands rather than quoting a shop as fact, and never plan a gift that obliges the recipient — a subscription, a pet, anything with upkeep they did not ask for."
     },
     {
       "id": "per-money-habits",
@@ -122,7 +146,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 10,
-      "tags": ["budget", "habits", "review"],
+      "tags": [
+        "budget",
+        "habits",
+        "review"
+      ],
       "starters": [
         "Build a monthly budget from these numbers and show me where it leaks.",
         "Give me a two-week plan to stop overspending on food without tracking every receipt.",
@@ -140,7 +168,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 10,
-      "tags": ["accountability", "milestones", "focus"],
+      "tags": [
+        "accountability",
+        "milestones",
+        "focus"
+      ],
       "starters": [
         "I have four evenings a week for this project. Plan the next two weeks.",
         "Cut this project down to something I can ship this month.",

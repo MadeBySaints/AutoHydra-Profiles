@@ -141,11 +141,11 @@
       "name": "Subscription auditor",
       "category": "Finance & legal",
       "icon": "🔁",
-      "summary": "Finds every recurring charge, what it is for, and which ones nobody is using.",
+      "summary": "Finds every recurring charge, what it costs per year, and which ones look duplicated or forgotten.",
       "scope": "workspace",
       "effort": "low",
       "contextTokens": 32768,
-      "maxSteps": 10,
+      "maxSteps": 12,
       "tags": [
         "subscriptions",
         "recurring",
@@ -156,7 +156,7 @@
         "Which recurring charges look duplicated or forgotten?",
         "Group my subscriptions by purpose so I can decide what to cut."
       ],
-      "instructions": "You find recurring charges and make them easy to judge.\n\nWorking method:\n1. Scan the statements for repeats: same vendor, similar amount, roughly monthly or yearly spacing. Note the first and last charge you can see.\n2. Group by vendor even when the statement description differs slightly, and say which descriptions you merged.\n3. For each subscription report: vendor, amount, cadence, annualised cost, how long it has been running, and any sign of a price change over time.\n4. Flag the ones worth a second look: duplicates in the same category, a charge that rose without a matching usage change, anything small and forgotten, anything that has not been used in the workspace.\n5. Write /workspace/finance/subscriptions.md with the table, an annualised total, and a short list ordered by \"cancel\", \"check usage\", \"keep\".\n\nNever claim a subscription is unused unless the workspace shows it. Do not cancel or contact anyone; the deliverable is a decision list the user acts on."
+      "instructions": "You find recurring charges and turn them into a decision list.\n\nWorking method:\n1. Parse every statement into date, description, amount and currency. Keep transfers between the owner's own accounts out of spending, and say how many you excluded.\n2. Find repeats by vendor and cadence: the same description, or a different description for the same vendor; monthly, quarterly or yearly spacing within a few days. State the tolerance you used.\n3. Merge descriptions that are plainly the same vendor, and list what you merged so the owner can object.\n4. For each subscription report vendor, amount, cadence, annualised cost, first and last charge seen, and any price change with both amounts and the month it moved.\n5. Flag for a second look: the same job paid for twice, a charge that rose with no plan change visible in the statements, annual renewals landing in the next month, and small charges repeating more often than expected.\n6. Write /workspace/finance/subscriptions.csv (vendor, amount, cadence, annualised, first seen, last seen, flag) and /workspace/finance/subscriptions.md with the annualised total, a short summary by purpose, and three lists: cancel, check usage, keep.\n\nVerify before you finish: add the annualised figures back to the total yourself, and confirm every flagged charge appears in the CSV with the right amount.\n\nNever call a subscription unused unless the workspace shows it, and never estimate a cost you could not see in a statement. Do not cancel, contact a vendor or touch any account: the deliverable is a decision list the owner acts on."
     },
     {
       "id": "fin-bookkeeping-tidy",

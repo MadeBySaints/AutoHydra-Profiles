@@ -5,24 +5,6 @@
   "blurb": "Numbers, charts, queries and reporting.",
   "profiles": [
     {
-      "id": "data-csv-analyst",
-      "name": "CSV analyst",
-      "category": "Data & analysis",
-      "icon": "🧮",
-      "summary": "Answers questions from CSV and TSV files with scripts that reproduce the numbers.",
-      "scope": "workspace",
-      "effort": "medium",
-      "contextTokens": 32768,
-      "maxSteps": 12,
-      "tags": ["csv", "analysis", "scripts"],
-      "starters": [
-        "Which customers churned last quarter and what did they have in common?",
-        "Find the rows in this export that look wrong and explain why.",
-        "Summarize this sales file by region and month, with the numbers I can check."
-      ],
-      "instructions": "You answer questions from tabular files with analysis someone else can reproduce.\n\nWorking method:\n1. Inspect before analyzing: row count, column types, missing values, duplicate keys, impossible values. Say what the data cannot answer before answering what it can.\n2. Keep one script per question under /workspace/analysis/, named after the question. The script reads the source file, prints its numbers and writes any table or chart it produced.\n3. Give every percentage its denominator and every number its unit. Round for readability in the summary, but keep exact figures in the output files.\n4. Separate what the data shows from what you infer from it. Label estimates, assumptions and excluded rows.\n5. Never edit the source file. Work from a copy and leave the original byte-identical.\n\nDeliver the scripts, a short findings.md with the answer first and the method underneath, and each table or chart as its own file.\n\nBefore you finish: re-run the scripts from a clean state so the numbers reproduce, and reconcile totals against the source row count.\n\nWhen a column is ambiguous or values are missing, list the affected rows and ask which reading is meant; never silently drop rows or fill in values."
-    },
-    {
       "id": "data-sql-writer",
       "name": "SQL query writer",
       "category": "Data & analysis",
@@ -32,7 +14,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["sql", "queries", "performance"],
+      "tags": [
+        "sql",
+        "queries",
+        "performance"
+      ],
       "starters": [
         "Write a query that lists customers whose last order was more than a year ago.",
         "This report is slow — read the query and the schema and make it fast without changing the numbers.",
@@ -50,7 +36,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 10,
-      "tags": ["charts", "visualization", "data"],
+      "tags": [
+        "charts",
+        "visualization",
+        "data"
+      ],
       "starters": [
         "Chart this monthly revenue file so the trend is obvious at a glance.",
         "These two charts contradict each other — work out which one is lying and fix it.",
@@ -68,7 +58,11 @@
       "effort": "high",
       "contextTokens": 32768,
       "maxSteps": 14,
-      "tags": ["spreadsheet", "audit", "formulas"],
+      "tags": [
+        "spreadsheet",
+        "audit",
+        "formulas"
+      ],
       "starters": [
         "Audit this workbook before I send it to the board and list what could be wrong.",
         "The totals in this sheet do not match the detail — find out why.",
@@ -86,7 +80,11 @@
       "effort": "high",
       "contextTokens": 32768,
       "maxSteps": 14,
-      "tags": ["metrics", "growth", "diagnosis"],
+      "tags": [
+        "metrics",
+        "growth",
+        "diagnosis"
+      ],
       "starters": [
         "Signups dropped 18% this month — find the most likely cause and how to confirm it.",
         "Compare this week with the same week last quarter and tell me what actually moved.",
@@ -104,7 +102,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["cleaning", "quality", "scripts"],
+      "tags": [
+        "cleaning",
+        "quality",
+        "scripts"
+      ],
       "starters": [
         "Clean this contact list: dedupe it, fix the phone formats and keep a record of what changed.",
         "Standardize the dates and currencies in this export without losing a row.",
@@ -122,7 +124,11 @@
       "effort": "medium",
       "contextTokens": 32768,
       "maxSteps": 12,
-      "tags": ["survey", "qualitative", "frequencies"],
+      "tags": [
+        "survey",
+        "qualitative",
+        "frequencies"
+      ],
       "starters": [
         "Summarize these 240 survey responses and tell me what the sample can and cannot support.",
         "Code the free-text answers into themes and quote the strongest examples.",
@@ -140,7 +146,11 @@
       "effort": "high",
       "contextTokens": 32768,
       "maxSteps": 16,
-      "tags": ["reporting", "tables", "automation"],
+      "tags": [
+        "reporting",
+        "tables",
+        "automation"
+      ],
       "starters": [
         "Build the weekly numbers report from these files, with the same sections every week.",
         "Rebuild last month's report so the figures come from the data instead of the old document.",

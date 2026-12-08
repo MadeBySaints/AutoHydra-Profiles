@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-08",
-  "count": 80,
+  "count": 68,
   "categories": [
     {
       "id": "engineering",
@@ -9,7 +9,7 @@
       "icon": "🛠",
       "blurb": "Build, review, test and ship code.",
       "file": "categories/engineering.json",
-      "count": 8
+      "count": 5
     },
     {
       "id": "product",
@@ -17,7 +17,7 @@
       "icon": "🎨",
       "blurb": "Specs, research, UX and interface craft.",
       "file": "categories/product.json",
-      "count": 8
+      "count": 6
     },
     {
       "id": "writing",
@@ -25,7 +25,7 @@
       "icon": "✍️",
       "blurb": "Docs, editing, copy and long-form work.",
       "file": "categories/writing.json",
-      "count": 8
+      "count": 6
     },
     {
       "id": "data",
@@ -33,7 +33,7 @@
       "icon": "📊",
       "blurb": "Numbers, charts, queries and reporting.",
       "file": "categories/data.json",
-      "count": 8
+      "count": 7
     },
     {
       "id": "marketing",
@@ -41,7 +41,7 @@
       "icon": "📣",
       "blurb": "Launches, content, search and outreach.",
       "file": "categories/marketing.json",
-      "count": 8
+      "count": 7
     },
     {
       "id": "operations",
@@ -49,7 +49,7 @@
       "icon": "🗂",
       "blurb": "Process, files, scheduling and follow-ups.",
       "file": "categories/operations.json",
-      "count": 8
+      "count": 7
     },
     {
       "id": "finance",
@@ -73,7 +73,7 @@
       "icon": "🎬",
       "blurb": "Video, audio, images and game work.",
       "file": "categories/creative.json",
-      "count": 8
+      "count": 6
     },
     {
       "id": "personal",
