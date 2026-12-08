@@ -39,7 +39,10 @@ uses, so the dashboard can treat both the same way.
 | `starters` | 1–5 example goals, each a real sentence the user could send |
 | `instructions` | 300–6000 characters, second person, about method |
 
-A profile must **not** duplicate an agent that already ships with AutoHydra. The built-ins cover
+A profile must **not** duplicate an agent that already ships with AutoHydra. `tools/check-overlap.mjs`
+flags a name or summary that restates a built-in or another library profile, and
+`tools/build-catalog.mjs` refuses to write the catalog until the pair is fixed or explicitly allowed.
+The built-ins cover
 inbox triage, the exec brief, game development, frontend design, QA testing, DevOps, sysadmin,
 audio mixing, music production, video editing, technical writing, research, data analysis,
 social media, code review, releases, security, API design, UX writing and meeting notes — offer a

@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findOverlaps, describeOverlap } from './check-overlap.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -100,6 +101,19 @@ if (problems.length) {
   for (const problem of problems) console.error(`  - ${problem}`);
   process.exit(1);
 }
+
+// A valid profile can still be a second copy of one that already exists (or of a built-in agent).
+// The check lives in its own tool so it can be read and run alone; here it gates the write.
+const overlaps = await findOverlaps({ root });
+if (overlaps.flagged.length && !process.argv.includes('--allow-overlap')) {
+  console.error(`catalog not written — ${overlaps.flagged.length} profile(s) restate another agent:`);
+  for (const verdict of overlaps.flagged) console.error(`\n${describeOverlap(verdict)}`);
+  console.error('\nGive one of them a different job, input or deliverable, or drop it.');
+  console.error('If the pair really is different work, rerun with --allow-overlap and say why in the commit.');
+  process.exit(1);
+}
+if (overlaps.flagged.length) console.log(`overlap check overridden for ${overlaps.flagged.length} pair(s)`);
+if (overlaps.checked.skipped) console.log(`overlap check: built-ins skipped — no profiles.mjs at ${overlaps.checked.skipped}`);
 
 const catalog = {
   schema: 1,

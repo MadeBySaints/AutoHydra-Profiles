@@ -9,7 +9,8 @@ repository's `main` branch and caches them locally.
 ```
 catalog.json                 generated: the index the app reads first
 categories/<id>.json         one file per category, with every profile in full
-tools/build-catalog.mjs      validates every profile and rewrites catalog.json
+tools/build-catalog.mjs      validates every profile, checks for overlaps, rewrites catalog.json
+tools/check-overlap.mjs      flags a profile that restates a built-in agent or another profile
 SCHEMA.md                    what a profile must contain
 ```
 
@@ -17,11 +18,27 @@ SCHEMA.md                    what a profile must contain
 
 1. Open the category file it belongs in (`categories/<id>.json`) and append the profile object.
 2. Keep `id` unique and kebab-case, `category` exactly the category's display name.
-3. Run `node tools/build-catalog.mjs`. It refuses to write when a profile breaks the schema, and
-   prints what is wrong with the file and the profile id.
+3. Run `node tools/build-catalog.mjs`. It refuses to write when a profile breaks the schema or when
+   two agents read as the same job, and prints what is wrong with the file and the profile id.
 4. Do not add a second version of an agent AutoHydra already ships with — `SCHEMA.md` lists what
-   is built in and what shape a library profile should add instead.
+   is built in and what shape a library profile should add instead. The builder checks this for you
+   only when it can see the app repo (`../autohydra-vm/platform/profiles.mjs`); anywhere else it
+   compares library profiles with each other and says the built-ins were skipped.
 5. Commit both the category file and the regenerated `catalog.json`.
+
+### The overlap check
+
+`node tools/check-overlap.mjs` reports the same comparison on its own: every profile's name and
+summary against the other profiles and against the built-in agents, with the words that made it
+match. It exits `1` when something is flagged, so it can gate a pre-commit hook or CI.
+
+- `--explain` also prints the eight closest pairs with their scores, which is how the limits were
+  set and how to argue with a flag.
+- It is deliberately strict about names and summaries, not instructions: two agents can describe
+different methods and still be the same offer on a card.
+- `node tools/build-catalog.mjs --allow-overlap` writes the catalog anyway. Use it only for a pair
+  that really is different work sharing vocabulary, and say why in the commit message — that
+  override is the only thing between a lazy duplicate and `main`.
 
 A new category is a new `categories/<id>.json` file plus an entry in `tools/build-catalog.mjs`
 `CATEGORIES` (id, display name, icon, one-line blurb) — the builder writes it into the catalog.
