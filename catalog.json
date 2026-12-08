@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-08",
-  "count": 73,
+  "count": 74,
   "categories": [
     {
       "id": "engineering",
@@ -49,7 +49,7 @@
       "icon": "🗂",
       "blurb": "Process, files, scheduling and follow-ups.",
       "file": "categories/operations.json",
-      "count": 12
+      "count": 13
     },
     {
       "id": "finance",
