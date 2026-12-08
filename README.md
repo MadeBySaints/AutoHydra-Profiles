@@ -36,9 +36,13 @@ match. It exits `1` when something is flagged, so it can gate a pre-commit hook 
   set and how to argue with a flag.
 - It is deliberately strict about names and summaries, not instructions: two agents can describe
 different methods and still be the same offer on a card.
-- `node tools/build-catalog.mjs --allow-overlap` writes the catalog anyway. Use it only for a pair
-  that really is different work sharing vocabulary, and say why in the commit message — that
-  override is the only thing between a lazy duplicate and `main`.
+- Accepting an overlap is **per pair**: `node tools/build-catalog.mjs --allow-overlap=eng-code-reviewer:code-reviewer`
+  (the order of the two ids does not matter) writes the catalog with that one pair accepted and
+  still refuses on every other overlap in the same run. `--allow-overlap` without a value does
+  nothing. Both tools take the flag the same way, so `check-overlap.mjs` can be run first to see it
+  report `allowed: …` for the named pair only.
+- Use it only for a pair that really is different work sharing vocabulary, say why in the commit
+  message, and expect the flag to be removed again if the pair is later reworked.
 
 A new category is a new `categories/<id>.json` file plus an entry in `tools/build-catalog.mjs`
 `CATEGORIES` (id, display name, icon, one-line blurb) — the builder writes it into the catalog.

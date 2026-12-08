@@ -141,6 +141,18 @@ const judge = (a, b) => {
   };
 };
 
+// One named pair, order-independent: "eng-code-reviewer:code-reviewer".
+export const pairKey = (verdict) => [verdict.a.id, verdict.b.id].sort().join(':');
+
+/** `--allow-overlap=a:b` (repeatable, comma-separated) names the pairs a run accepts. */
+export const parseAllow = (argv = process.argv) => argv
+  .filter((arg) => String(arg).startsWith('--allow-overlap='))
+  .flatMap((arg) => String(arg).slice('--allow-overlap='.length).split(','))
+  .map((value) => value.trim())
+  .filter(Boolean)
+  .map((value) => value.split(':').map((id) => id.trim()).sort().join(':'))
+  .filter((value) => value.includes(':') && !value.startsWith(':'));
+
 const compare = (library, others) => {
   const results = [];
   const all = [...library, ...others];
@@ -162,12 +174,23 @@ export async function findOverlaps(options = {}) {
   const builtinsPath = path.resolve(
     options.builtinsPath || process.env.PROFILE_BUILTINS || path.join(root, '..', 'autohydra-vm', 'platform', 'profiles.mjs'),
   );
+  const allow = new Set((Array.isArray(options.allow) ? options.allow : []).map((key) => String(key).split(':').sort().join(':')));
   const library = loadLibrary(root);
   const builtins = await loadBuiltins(builtinsPath);
   const compared = compare(library, builtins.profiles);
-  const flagged = compared.filter((verdict) => verdict.reasons.length).sort((left, right) => right.score - left.score);
+  const hits = compared.filter((verdict) => verdict.reasons.length).sort((left, right) => right.score - left.score);
+  const allowed = hits.filter((verdict) => allow.has(pairKey(verdict)));
+  const flagged = hits.filter((verdict) => !allow.has(pairKey(verdict)));
+  const used = new Set(allowed.map(pairKey));
+  const unused = [...allow].filter((key) => !used.has(key));
   const closest = [...compared].sort((left, right) => right.score - left.score).slice(0, 8);
-  return { flagged, closest, checked: { library: library.length, builtins: builtins.profiles.length, skipped: builtins.skipped } };
+  return {
+    flagged,
+    allowed,
+    unused,
+    closest,
+    checked: { library: library.length, builtins: builtins.profiles.length, skipped: builtins.skipped },
+  };
 }
 
 export const describeOverlap = (verdict) => {
@@ -183,7 +206,8 @@ export const describeOverlap = (verdict) => {
 
 const main = async () => {
   const explain = process.argv.includes('--explain');
-  const { flagged, closest, checked } = await findOverlaps({});
+  const allow = parseAllow();
+  const { flagged, allowed, unused, closest, checked } = await findOverlaps({ allow });
   if (explain) {
     console.log('closest pairs (name overlap / summary overlap):');
     for (const verdict of closest) {
@@ -195,8 +219,10 @@ const main = async () => {
   }
   if (checked.skipped) console.log(`built-ins skipped — no profiles.mjs at ${checked.skipped}`);
   console.log(`${checked.library} library profiles checked against ${checked.builtins} built-ins and each other`);
+  for (const verdict of allowed) console.log(`allowed: ${pairKey(verdict)} — ${verdict.reasons.join('; ')}`);
+  for (const key of unused) console.log(`--allow-overlap=${key} matched nothing (already fixed, or a typo?)`);
   if (!flagged.length) {
-    console.log('no overlaps flagged');
+    console.log(allowed.length ? `no other overlaps flagged — ${allowed.length} accepted pair(s)` : 'no overlaps flagged');
     return 0;
   }
   console.error(`\n${flagged.length} overlap(s) flagged — each pair reads as the same agent:`);
