@@ -1,5 +1,11 @@
 # AutoHydra profile library
 
+> **This repository is no longer where AutoHydra fetches from.** Its content has moved to the
+> `profiles/` subfolder of
+> [`MadeBySaints/autohydra-addons`](https://github.com/MadeBySaints/autohydra-addons), alongside the
+> sibling catalogs for downloadable scripts and office prefabs. Open a pull request there instead —
+> this repo is kept only for history.
+
 The downloadable agent catalog the AutoHydra dashboard reads. AutoHydra itself does not
 contain this folder — the app fetches `catalog.json` and one category file at a time from this
 repository's `main` branch and caches them locally.
