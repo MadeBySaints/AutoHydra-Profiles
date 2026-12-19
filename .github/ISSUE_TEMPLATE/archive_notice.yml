@@ -1,0 +1,26 @@
+name: About this archive
+description: Only for problems with this retired repository itself
+body:
+- type: markdown
+  attributes:
+    value: 'This repository is kept only for history. Catalog changes belong in [autohydra-addons](https://github.com/MadeBySaints/autohydra-addons).
+      App bugs go to [AutoHydra](https://github.com/MadeBySaints/AutoHydra/issues/new/choose).
+
+
+      **This issue is public.** Do not post passwords, API keys, tokens or personal data. Check logs and
+      screenshots before attaching them. Security problems do not belong here: use the [private security
+      form](https://hydrasoftware.dev/contact?reason=security&project=autohydra).'
+- type: textarea
+  id: details
+  attributes:
+    label: Details
+    description: Which entry or file, and what is wrong.
+  validations:
+    required: true
+- type: checkboxes
+  id: public
+  attributes:
+    label: Before you submit
+    options:
+    - label: I removed passwords, API keys, tokens and personal data from this issue and its attachments.
+      required: true
